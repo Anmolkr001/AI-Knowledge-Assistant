@@ -9,6 +9,7 @@ from app.database import get_db
 from app.models.user import User
 from app.schemas.chat import AskQuestionRequest, AskQuestionResponse
 from app.services.rag_service import answer_question_with_rag
+from app.services.security_service import enforce_ai_rate_limit
 
 router = APIRouter(prefix="/chat", tags=["Chat & RAG"])
 
@@ -16,6 +17,7 @@ router = APIRouter(prefix="/chat", tags=["Chat & RAG"])
 @router.post(
     "/ask",
     response_model=AskQuestionResponse,
+    dependencies=[Depends(enforce_ai_rate_limit)],
     summary="Ask a natural-language or follow-up question grounded in study documents",
 )
 def ask_question(

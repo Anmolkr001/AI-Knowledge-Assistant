@@ -17,7 +17,9 @@ import {
   X,
   Loader2,
   GitBranch,
+  Flag,
 } from 'lucide-react';
+import { flagMessageForReview } from '../services/adminService';
 import { askQuestion } from '../services/chatService';
 import {
   createConversation,
@@ -44,6 +46,7 @@ function ChatPage() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [copiedId, setCopiedId] = useState(null);
+  const [flaggedIds, setFlaggedIds] = useState({});
   const [activeExcerpt, setActiveExcerpt] = useState(null);
 
   const [renamingId, setRenamingId] = useState(null);
@@ -206,6 +209,20 @@ function ChatPage() {
     await navigator.clipboard.writeText(text);
     setCopiedId(msgId);
     setTimeout(() => setCopiedId(null), 2000);
+  }
+
+  async function handleFlag(msgId) {
+    const reason = window.prompt(
+      'Why are you flagging this AI response for faculty review?',
+      'Needs verification or clearer citation'
+    );
+    if (!reason || !reason.trim()) return;
+    try {
+      await flagMessageForReview(msgId, reason.trim());
+      setFlaggedIds((prev) => ({ ...prev, [msgId]: true }));
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   function handleKeyDown(event) {
@@ -412,18 +429,30 @@ function ChatPage() {
                           )}
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => handleCopy(msg.id, msg.content)}
-                          className={styles.copyBtn}
-                        >
-                          {copiedId === msg.id ? (
-                            <Check size={13} />
-                          ) : (
-                            <Copy size={13} />
-                          )}
-                          <span>{copiedId === msg.id ? 'Copied' : 'Copy'}</span>
-                        </button>
+                        <div className={styles.badgeGroup}>
+                          <button
+                            type="button"
+                            onClick={() => handleFlag(msg.id)}
+                            disabled={Boolean(flaggedIds[msg.id])}
+                            className={styles.copyBtn}
+                            title="Flag response for faculty review"
+                          >
+                            <Flag size={13} />
+                            <span>{flaggedIds[msg.id] ? 'Flagged' : 'Flag'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleCopy(msg.id, msg.content)}
+                            className={styles.copyBtn}
+                          >
+                            {copiedId === msg.id ? (
+                              <Check size={13} />
+                            ) : (
+                              <Copy size={13} />
+                            )}
+                            <span>{copiedId === msg.id ? 'Copied' : 'Copy'}</span>
+                          </button>
+                        </div>
                       </div>
 
                       {msg.rewritten_question && (

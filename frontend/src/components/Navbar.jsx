@@ -7,6 +7,8 @@ import {
   LayoutDashboard,
   FileText,
   MessageSquare,
+  GraduationCap,
+  ShieldCheck,
   LogOut,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
@@ -15,7 +17,7 @@ import styles from './Navbar.module.css';
 
 function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const { isAuthenticated, user, logout } = useAuth();
+  const { isAuthenticated, isStaff, user, logout } = useAuth();
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -72,6 +74,26 @@ function Navbar() {
                 <MessageSquare size={16} />
                 <span>AI Chat</span>
               </NavLink>
+              <NavLink
+                to="/study"
+                className={({ isActive }) =>
+                  isActive ? `${styles.link} ${styles.activeLink}` : styles.link
+                }
+              >
+                <GraduationCap size={16} />
+                <span>Study Tools</span>
+              </NavLink>
+              {isStaff && (
+                <NavLink
+                  to="/admin"
+                  className={({ isActive }) =>
+                    isActive ? `${styles.link} ${styles.activeLink}` : styles.link
+                  }
+                >
+                  <ShieldCheck size={16} />
+                  <span>Admin</span>
+                </NavLink>
+              )}
             </>
           )}
           <NavLink

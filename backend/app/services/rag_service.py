@@ -26,6 +26,7 @@ from app.services.conversation_service import (
     get_user_conversation,
 )
 from app.services.llm_service import generate_chat_completion
+from app.services.progress_service import record_progress_event
 from app.services.query_rewrite_service import rewrite_follow_up_question
 from app.services.retrieval_service import retrieve_relevant_chunks
 
@@ -222,6 +223,14 @@ def answer_question_with_rag(
         user_id=current_user.id,
         conversation_id=conversation.id,
         state=state,
+    )
+
+    record_progress_event(
+        db=db,
+        user_id=current_user.id,
+        topic=subject or conversation.title,
+        document_id=document_ids[0] if document_ids and len(document_ids) == 1 else None,
+        increment_questions=1,
     )
 
     return AskQuestionResponse(

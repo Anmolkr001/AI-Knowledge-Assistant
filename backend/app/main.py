@@ -8,11 +8,17 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api.admin import router as admin_router
 from app.api.auth import router as auth_router
 from app.api.chat import router as chat_router
 from app.api.conversations import router as conversations_router
 from app.api.documents import router as documents_router
+from app.api.flashcards import router as flashcards_router
 from app.api.health import router as health_router
+from app.api.progress import router as progress_router
+from app.api.quizzes import router as quizzes_router
+from app.api.reviews import router as reviews_router
+from app.api.study import router as study_router
 from app.config import get_settings
 from app.logging_config import setup_logging
 from app.schemas.health import ErrorResponse
@@ -33,7 +39,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.app_name,
     description="RAG-Based Study and Knowledge Assistant API",
-    version="0.12.0",
+    version="1.0.0",
     docs_url="/docs",
     redoc_url="/redoc",
     lifespan=lifespan,
@@ -97,6 +103,12 @@ app.include_router(auth_router, prefix="/api")
 app.include_router(documents_router, prefix="/api")
 app.include_router(chat_router, prefix="/api")
 app.include_router(conversations_router, prefix="/api")
+app.include_router(quizzes_router, prefix="/api")
+app.include_router(flashcards_router, prefix="/api")
+app.include_router(progress_router, prefix="/api")
+app.include_router(study_router, prefix="/api")
+app.include_router(admin_router, prefix="/api")
+app.include_router(reviews_router, prefix="/api")
 
 
 @app.get("/", tags=["Root"])

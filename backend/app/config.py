@@ -38,11 +38,12 @@ class Settings(BaseSettings):
     mysql_password: str = ""
     mysql_database: str = "ai_knowledge_assistant"
 
-    # Auth
+    # Auth & Security
     jwt_secret_key: str = "change-me-in-production"
     jwt_algorithm: str = "HS256"
     jwt_access_token_expire_minutes: int = 60
     staff_invite_code: str = "FACULTY-2026-INVITE"
+    ai_rate_limit_per_minute: int = Field(default=30, ge=1, le=600)
 
     # Hosted LLM
     llm_provider: str = "gemini"
