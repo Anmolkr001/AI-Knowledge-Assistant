@@ -1,0 +1,183 @@
+.hero {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 48px 40px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 48px;
+}
+
+.heroContent {
+  max-width: 760px;
+}
+
+.statusRow {
+  margin-bottom: 18px;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-elevated);
+}
+
+.statusLoading {
+  color: var(--text-secondary);
+}
+
+.statusOnline {
+  color: var(--success);
+}
+
+.statusOffline {
+  color: var(--danger);
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.heroTitle {
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.heroSubtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.96rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ctaPrimary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.ctaPrimary:hover {
+  background-color: var(--accent-hover);
+}
+
+.ctaSecondary {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.ctaSecondary:hover {
+  border-color: var(--accent-primary);
+}
+
+.ctaLink {
+  padding: 10px 12px;
+  color: var(--accent-primary);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.ctaLink:hover {
+  text-decoration: underline;
+}
+
+.featuresSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sectionHeader {
+  max-width: 640px;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.sectionSubtitle {
+  color: var(--text-secondary);
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.featureCard {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.featureIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  color: var(--accent-primary);
+  margin-bottom: 14px;
+}
+
+.featureTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.featureDescription {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 28px 22px;
+  }
+
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+}

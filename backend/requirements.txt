@@ -1,0 +1,37 @@
+# Phase 1: Core web server & environment configuration
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+
+# Phase 2: Testing client for FastAPI endpoints
+httpx==0.28.1
+pytest==8.3.4
+
+# Phase 3: MySQL database, SQLAlchemy 2.0 ORM, and Alembic migrations
+SQLAlchemy==2.0.36
+PyMySQL==1.1.1
+cryptography==44.0.0
+alembic==1.14.0
+
+# Phase 4: Password hashing, JWT authentication, and email validation
+bcrypt==4.2.1
+PyJWT==2.10.1
+email-validator==2.2.0
+
+# Phase 5: Multipart uploads and PDF / DOCX text extraction
+python-multipart==0.0.20
+pypdf==5.1.0
+python-docx==1.1.2
+
+# Phase 6 & 7: Token-aware chunking, Sentence Transformers embeddings, and ChromaDB
+langchain-text-splitters==0.3.4
+tiktoken==0.8.0
+sentence-transformers==3.3.1
+chromadb==0.6.3
+
+# Phase 8: LangChain and hosted LLM API integration (Google Gemini)
+langchain==0.3.14
+langchain-core==0.3.29
+langchain-google-genai==2.0.8
