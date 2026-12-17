@@ -6,6 +6,7 @@ from typing import Any, List, Optional
 
 import chromadb
 from chromadb.api.models.Collection import Collection
+from chromadb.config import Settings as ChromaSettings
 
 from app.config import Settings
 from app.services.chunking_service import DocumentChunk
@@ -16,7 +17,10 @@ logger = logging.getLogger(__name__)
 @lru_cache(maxsize=4)
 def _get_chroma_client(persist_dir: str) -> chromadb.ClientAPI:
     """Return a cached PersistentClient pointing to the ChromaDB directory."""
-    return chromadb.PersistentClient(path=persist_dir)
+    return chromadb.PersistentClient(
+        path=persist_dir,
+        settings=ChromaSettings(anonymized_telemetry=False),
+    )
 
 
 def _get_collection(settings: Settings) -> Collection:

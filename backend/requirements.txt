@@ -29,7 +29,10 @@ python-docx==1.1.2
 langchain-text-splitters==0.3.4
 tiktoken==0.8.0
 sentence-transformers==3.3.1
-chromadb==0.6.3
+chromadb==0.5.4
+numpy==1.26.4
+scipy==1.14.1
+onnxruntime==1.19.2
 
 # Phase 8 & 12: LangChain, hosted Gemini LLM, and LangGraph workflow orchestration
 langchain==0.3.14

@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from docx import Document as DocxDocument
 from fastapi.testclient import TestClient
 
+from app.api import documents as documents_router
 from app.api.dependencies import get_current_user
 from app.config import Settings, get_settings
 from app.database import get_db
@@ -158,6 +159,8 @@ def test_upload_validation_extraction_reupload_and_delete(
 
     monkeypatch.setattr(document_service, "list_accessible_documents", fake_list)
     monkeypatch.setattr(document_service, "get_accessible_document", fake_get)
+    monkeypatch.setattr(documents_router, "list_accessible_documents", fake_list)
+    monkeypatch.setattr(documents_router, "get_accessible_document", fake_get)
 
     app.dependency_overrides[get_db] = lambda: store
     app.dependency_overrides[get_settings] = lambda: test_settings
