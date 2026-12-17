@@ -7,6 +7,7 @@ from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError
 
 from app.api.admin import router as admin_router
 from app.api.auth import router as auth_router
@@ -87,6 +88,37 @@ async def validation_exception_handler(
     )
 
 
+def _cors_headers_for_request(request: Request) -> dict[str, str]:
+    """Attach CORS headers on error responses that bypass CORSMiddleware."""
+    origin = request.headers.get("origin")
+    if origin and ("*" in settings.cors_origin_list or origin in settings.cors_origin_list):
+        return {
+            "Access-Control-Allow-Origin": origin,
+            "Access-Control-Allow-Credentials": "true",
+            "Vary": "Origin",
+        }
+    return {}
+
+
+@app.exception_handler(OperationalError)
+async def database_exception_handler(request: Request, exc: OperationalError) -> JSONResponse:
+    """Return 503 with CORS headers when MySQL is unreachable or misconfigured."""
+    logger.error("Database connection error on %s: %s", request.url.path, exc)
+    payload = ErrorResponse(
+        error="Database unavailable",
+        detail=(
+            "Cannot connect to the MySQL database. Ensure the MySQL91 service is running "
+            "and backend/.env credentials match your local MySQL server."
+        ),
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+    )
+    return JSONResponse(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        content=payload.model_dump(),
+        headers=_cors_headers_for_request(request),
+    )
+
+
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     """Catch unexpected errors and hide raw stack traces from clients."""
@@ -99,6 +131,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
     return JSONResponse(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content=payload.model_dump(),
+        headers=_cors_headers_for_request(request),
     )
 
 

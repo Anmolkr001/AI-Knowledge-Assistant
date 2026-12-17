@@ -39,3 +39,26 @@ def test_cors_allows_frontend_origin() -> None:
     )
     assert response.status_code == 200
     assert response.headers.get("access-control-allow-origin") == "http://localhost:5173"
+
+
+def test_database_operational_error_returns_503_with_cors() -> None:
+    """Database connection failures should return 503 JSON with CORS headers."""
+    from sqlalchemy.exc import OperationalError
+
+    from app.database import get_db
+
+    def failing_db():
+        raise OperationalError("SELECT 1", {}, Exception("Connection refused"))
+
+    app.dependency_overrides[get_db] = failing_db
+    try:
+        response = client.post(
+            "/api/auth/login",
+            headers={"Origin": "http://localhost:5173"},
+            json={"email": "student@example.com", "password": "Password@123"},
+        )
+        assert response.status_code == 503
+        assert response.headers.get("access-control-allow-origin") == "http://localhost:5173"
+        assert response.json()["error"] == "Database unavailable"
+    finally:
+        app.dependency_overrides.clear()
