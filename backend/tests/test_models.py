@@ -18,6 +18,7 @@ EXPECTED_TABLES = {
     "study_progress",
     "review_queue",
     "review_decisions",
+    "workflow_checkpoints",
 }
 
 

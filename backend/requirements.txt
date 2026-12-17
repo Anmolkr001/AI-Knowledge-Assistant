@@ -31,7 +31,8 @@ tiktoken==0.8.0
 sentence-transformers==3.3.1
 chromadb==0.6.3
 
-# Phase 8: LangChain and hosted LLM API integration (Google Gemini)
+# Phase 8 & 12: LangChain, hosted Gemini LLM, and LangGraph workflow orchestration
 langchain==0.3.14
 langchain-core==0.3.29
 langchain-google-genai==2.0.8
+langgraph==0.2.62

@@ -317,6 +317,13 @@
   margin-bottom: 10px;
 }
 
+.traceHint {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  margin-bottom: 10px;
+}
+
 .markdownBody {
   font-size: 0.95rem;
   line-height: 1.65;

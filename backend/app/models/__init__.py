@@ -17,6 +17,7 @@ from app.models.quiz import (
 )
 from app.models.review import ReviewDecision, ReviewQueue, ReviewStatus
 from app.models.user import User, UserRole
+from app.models.workflow import WorkflowCheckpoint
 
 __all__ = [
     "Conversation",
@@ -38,4 +39,5 @@ __all__ = [
     "StudyProgress",
     "User",
     "UserRole",
+    "WorkflowCheckpoint",
 ]

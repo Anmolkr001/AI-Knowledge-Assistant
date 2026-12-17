@@ -23,6 +23,7 @@ class RetrievedSourceSchema(BaseModel):
     page_number: int
     chunk_index: int
     similarity_score: float
+    rerank_score: Optional[float] = None
     excerpt: str
 
 
@@ -37,6 +38,7 @@ class CitationSchema(BaseModel):
     citation_label: str
     source_text: str
     similarity_score: float
+    rerank_score: Optional[float] = None
 
 
 class CitationValidationSchema(BaseModel):
@@ -49,16 +51,20 @@ class CitationValidationSchema(BaseModel):
 
 
 class RetrievalStatsSchema(BaseModel):
-    """Diagnostic counts showing how many chunks passed similarity filtering."""
+    """Diagnostic counts showing vector recall and cross-encoder reranking stats."""
 
     candidate_count: int
+    vector_accepted_count: int = 0
     accepted_count: int
     threshold_used: float
+    rerank_threshold_used: float = 0.20
     top_similarity: float
+    top_rerank_score: Optional[float] = None
+    rerank_applied: bool = False
 
 
 class AskQuestionResponse(BaseModel):
-    """Grounded RAG response with validated citations and conversation metadata."""
+    """Grounded RAG response with validated citations, workflow trace, and review status."""
 
     conversation_id: int
     message_id: int
@@ -67,6 +73,8 @@ class AskQuestionResponse(BaseModel):
     rewritten_question: Optional[str] = None
     answer: str
     is_grounded: bool
+    escalated_to_review: bool = False
+    workflow_trace: List[str] = Field(default_factory=list)
     model_used: str
     retrieval_stats: RetrievalStatsSchema
     citations: List[CitationSchema] = Field(default_factory=list)

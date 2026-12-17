@@ -54,8 +54,11 @@ class Settings(BaseSettings):
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     chroma_persist_dir: str = "./chroma_db"
     chroma_collection_name: str = "study_documents"
-    rag_top_k: int = Field(default=5, ge=1, le=20)
+    rag_candidate_k: int = Field(default=10, ge=3, le=50)
+    rag_top_k: int = Field(default=4, ge=1, le=20)
     rag_min_similarity_threshold: float = Field(default=0.25, ge=0.0, le=1.0)
+    rag_min_rerank_score: float = Field(default=0.20, ge=0.0, le=1.0)
+    rag_enable_reranking: bool = True
 
     # Ingestion
     upload_dir: str = "./uploads"

@@ -33,7 +33,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.app_name,
     description="RAG-Based Study and Knowledge Assistant API",
-    version="0.10.0",
+    version="0.12.0",
     docs_url="/docs",
     redoc_url="/redoc",
     lifespan=lifespan,

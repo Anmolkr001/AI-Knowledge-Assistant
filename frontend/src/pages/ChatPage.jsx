@@ -179,6 +179,9 @@ function ChatPage() {
         is_grounded: res.is_grounded,
         is_follow_up: res.is_follow_up,
         rewritten_question: res.rewritten_question,
+        retrieval_stats: res.retrieval_stats,
+        escalated_to_review: res.escalated_to_review,
+        workflow_trace: res.workflow_trace,
       };
       setMessages((prev) => [...prev, assistantMsg]);
 
@@ -391,6 +394,22 @@ function ChatPage() {
                               <span>Follow-up Rewritten</span>
                             </span>
                           )}
+
+                          {msg.retrieval_stats?.rerank_applied && (
+                            <span className={styles.badgeFollowUp}>
+                              <span>
+                                Reranked ({msg.retrieval_stats.accepted_count}/
+                                {msg.retrieval_stats.candidate_count})
+                              </span>
+                            </span>
+                          )}
+
+                          {msg.escalated_to_review && (
+                            <span className={styles.badgeUngrounded}>
+                              <AlertTriangle size={13} />
+                              <span>Queued for Faculty Review</span>
+                            </span>
+                          )}
                         </div>
 
                         <button
@@ -411,6 +430,12 @@ function ChatPage() {
                         <div className={styles.rewriteHint}>
                           Standalone retrieval query:{' '}
                           <strong>{msg.rewritten_question}</strong>
+                        </div>
+                      )}
+
+                      {msg.workflow_trace && msg.workflow_trace.length > 0 && (
+                        <div className={styles.traceHint}>
+                          LangGraph path: {msg.workflow_trace.join(' → ')}
                         </div>
                       )}
 
@@ -459,7 +484,15 @@ function ChatPage() {
                           {excerptForThisMsg && (
                             <div className={styles.excerptDrawer}>
                               <div className={styles.excerptHeader}>
-                                <strong>{excerptForThisMsg.citation_label}</strong>
+                                <div>
+                                  <strong>{excerptForThisMsg.citation_label}</strong>
+                                  <span style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginLeft: '8px' }}>
+                                    Vector: {(excerptForThisMsg.similarity_score * 100).toFixed(1)}%
+                                    {excerptForThisMsg.rerank_score != null
+                                      ? ` · Rerank: ${(excerptForThisMsg.rerank_score * 100).toFixed(1)}%`
+                                      : ''}
+                                  </span>
+                                </div>
                                 <button
                                   type="button"
                                   onClick={() => setActiveExcerpt(null)}

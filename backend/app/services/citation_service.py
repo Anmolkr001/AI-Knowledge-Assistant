@@ -57,6 +57,11 @@ def _build_citation_from_chunk(source_index: int, chunk: dict[str, Any]) -> Cita
         citation_label=f"{display_name} — Page {page_number}",
         source_text=(chunk.get("text") or "").strip(),
         similarity_score=float(chunk.get("similarity_score", 0.0)),
+        rerank_score=(
+            float(chunk["rerank_score"])
+            if chunk.get("rerank_score") is not None
+            else None
+        ),
     )
 
 
